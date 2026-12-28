@@ -5,8 +5,8 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Minimal n8n - Workflow Automation",
-  description: "A minimal n8n-like workflow automation tool with AI nodes",
+    title: "FlowBuilder - Workflow Automation",
+  description: "A student project for building simple workflows",
 };
 
 export default function RootLayout({
