@@ -31,22 +31,22 @@ A lightweight, browser-based workflow automation tool inspired by [n8n](https://
 3. **Configure each node** via a slide-in panel (double-click a node)
 4. **Execute the workflow** by clicking "Execute" — nodes run sequentially following edge connections
 
-It supports **Trigger**, **AI**, **Action**, and **Logic** node categories, with AI nodes powered by the **Groq API** (using `llama-3.3-70b-versatile`).
+It supports **Trigger**, **AI**, **Action**, and **Logic** node categories, with AI nodes powered by the **Groq API** (using `openai/gpt-oss-120b`).
 
 ---
 
 ## Tech Stack
 
-| Layer         | Technology                           | Purpose                         |
-| ------------- | ------------------------------------ | ------------------------------- |
-| Framework     | Next.js 16 (App Router)              | Full-stack React framework      |
-| Language      | TypeScript 5                         | Type safety throughout          |
-| Canvas        | React Flow 11                        | Node-based graph UI             |
-| State         | Zustand 5                            | Global workflow state           |
-| AI            | Groq SDK + `llama-3.3-70b-versatile` | AI node execution               |
-| Styling       | Tailwind CSS 4                       | Utility-first styling           |
-| UI Components | Radix UI primitives                  | Accessible, unstyled components |
-| Icons         | Lucide React                         | Consistent icon set             |
+| Layer         | Technology                       | Purpose                         |
+| ------------- | -------------------------------- | ------------------------------- |
+| Framework     | Next.js 16 (App Router)          | Full-stack React framework      |
+| Language      | TypeScript 5                     | Type safety throughout          |
+| Canvas        | React Flow 11                    | Node-based graph UI             |
+| State         | Zustand 5                        | Global workflow state           |
+| AI            | Groq SDK + `openai/gpt-oss-120b` | AI node execution               |
+| Styling       | Tailwind CSS 4                   | Utility-first styling           |
+| UI Components | Radix UI primitives              | Accessible, unstyled components |
+| Icons         | Lucide React                     | Consistent icon set             |
 
 ---
 
@@ -108,7 +108,7 @@ Execution starts from **trigger nodes** (nodes with no incoming edges) and trave
 
 ### 🧠 AI Integration
 
-AI nodes call the `/api/ai/execute` backend route, which uses the **Groq SDK** to run `llama-3.3-70b-versatile`. The server-side route keeps the API key secure and out of the browser.
+AI nodes call the `/api/ai/execute` backend route, which uses the **Groq SDK** to run `openai/gpt-oss-120b`. The server-side route keeps the API key secure and out of the browser.
 
 ### 🌐 HTTP Proxy
 
@@ -284,7 +284,7 @@ Right-side slide-in drawer that:
 
 **Supported types:** `aiTextGenerator`, `aiAnalyzer`, `aiChatbot`, `aiDataExtractor`
 
-**Groq model used:** `llama-3.3-70b-versatile`
+**Groq model used:** `openai/gpt-oss-120b`
 
 Each AI type constructs appropriate system/user messages:
 

@@ -40,7 +40,7 @@ export async function POST(request: NextRequest) {
     }
 
     const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
-    const model = "llama-3.3-70b-versatile";
+    const model = process.env.GROQ_MODEL || "openai/gpt-oss-120b";
 
     let result;
     switch (type) {
